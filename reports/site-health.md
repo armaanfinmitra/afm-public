@@ -12,10 +12,8 @@ source: site-audit — gh read of armaanfinmitra.github.io repo + Search Console
 | Structured data | 17 / 17 pages | JSON-LD on every page |
 | Meta description | 17 / 17 pages | |
 | H1 | 17 / 17 pages | |
-| Core Web Vitals | not measured | no Lighthouse run yet |
-| Broken internal links | not checked | |
+| Core Web Vitals | mobile | armaanfinmitra.github.io: perf 69, a11y 96, SEO 100 · health-insurance.html: perf 99, a11y 96, SEO 100 — Lighthouse CI, 2026-12-31 |
+| Broken internal links | 3 of 128 | lychee, 2026-12-31 |
 
 ## Fix list
-1. Run Lighthouse once — Core Web Vitals are still empty.
-2. ARN / IRDAI licence number is not on the site yet (the disclosures page has only the grievance links).
-3. Run the broken link check once — not done yet.
+1. ARN / IRDAI licence number is not on the site yet (the disclosures page has only the grievance links).
