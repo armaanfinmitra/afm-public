@@ -1,0 +1,53 @@
+name: Site health (weekly)
+
+on:
+  schedule:
+    - cron: "0 1 * * 1"        # Monday 01:00 UTC = 06:30 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Broken link check (lychee)
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --max-concurrency 8 --accept 200,206,429 https://armaanfinmitra.github.io/
+          output: lychee/out.md
+          jobSummary: false
+          fail: false
+
+      - name: Lighthouse (mobile)
+        id: lh
+        uses: treosh/lighthouse-ci-action@v13
+        with:
+          urls: |
+            https://armaanfinmitra.github.io/
+            https://armaanfinmitra.github.io/health-insurance.html
+          runs: 1
+          uploadArtifacts: false
+          temporaryPublicStorage: false
+
+      - name: Update reports/site-health.md
+        env:
+          LH_MANIFEST: ${{ steps.lh.outputs.manifest }}
+        run: python3 .github/scripts/update_site_health.py
+
+      - name: Commit the report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/site-health.md
+          if git diff --cached --quiet; then
+            echo "No change in reports/site-health.md"
+          else
+            git commit -m "chore: weekly site health update"
+            git push
+          fi
